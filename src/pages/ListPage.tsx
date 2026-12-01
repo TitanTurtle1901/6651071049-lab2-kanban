@@ -120,7 +120,7 @@ export default function ListPage() {
         {selectedTasks.length < 2 && <p className="text-sm text-slate-700 dark:text-slate-300">{t('compareNeedTwo')}</p>}
       </div>
 
-      <div className="mt-6 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+     <div className="mt-6 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 min-[1025px]:grid-cols-3">
         {STATUSES.map((status) => (
           <KanbanColumn
             key={status}
