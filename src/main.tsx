@@ -1,10 +1,22 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
 import './index.css'
-import App from './App.tsx'
+import App from './App'
+import { ThemeProvider } from './contexts/ThemeContext'
+import { LanguageProvider } from './contexts/LanguageContext'
+import { TaskProvider } from './contexts/TaskContext'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ThemeProvider>
+      <LanguageProvider>
+        <TaskProvider>
+          <BrowserRouter>
+            <App />
+          </BrowserRouter>
+        </TaskProvider>
+      </LanguageProvider>
+    </ThemeProvider>
   </StrictMode>,
 )
