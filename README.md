@@ -1,75 +1,131 @@
-# React + TypeScript + Vite
+# StudyFlow – Quản lý công việc học tập và cá nhân
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 1. Giới thiệu
 
-Currently, two official plugins are available:
+StudyFlow là website hỗ trợ quản lý công việc học tập và cá nhân theo mô hình Kanban. Ứng dụng giúp người dùng theo dõi tiến độ, quản lý thời hạn và sắp xếp công việc một cách trực quan.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Dự án được xây dựng trong khuôn khổ bài thực hành môn Thiết kế Web.
 
-## React Compiler
+## 2. Công nghệ sử dụng
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 18
+- TypeScript (strict mode)
+- Vite
+- Tailwind CSS
+- React Router v6
+- Context API và useReducer
+- Vitest
+- ESLint
 
-## Expanding the ESLint configuration
+## 3. Chức năng chính
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Quản lý công việc Kanban
+- Hiển thị công việc theo ba trạng thái: Cần làm, Đang làm và Hoàn thành.
+- Thêm, chỉnh sửa và xóa công việc.
+- Thay đổi trạng thái công việc.
+- Lưu dữ liệu bằng localStorage.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### So sánh nhiều mục
+- Chọn nhiều công việc để so sánh.
+- So sánh tên, danh mục, độ ưu tiên, ngày bắt đầu, ngày hết hạn và trạng thái.
+- Cho phép loại bỏ từng công việc khỏi danh sách so sánh.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Lọc theo khoảng ngày
+- Lọc công việc theo ngày hết hạn.
+- Kiểm tra khoảng ngày không hợp lệ.
+- Hiển thị số lượng kết quả sau khi lọc.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Đa ngôn ngữ
+- Hỗ trợ tiếng Việt và tiếng Anh.
+- Chuyển đổi ngôn ngữ không cần tải lại trang.
+- Lưu lựa chọn ngôn ngữ vào localStorage.
 
+### Giao diện
+- Hỗ trợ Light Mode và Dark Mode.
+- Thiết kế Responsive cho Desktop, Tablet và Mobile.
+
+## 4. Cài đặt và chạy dự án
+
+Yêu cầu: Node.js và npm.
+
+Clone repository:
+
+```bash
+git clone https://github.com/TitanTurtle1901/6651071049-lab2-kanban.git
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Di chuyển vào thư mục dự án:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd 6651071049-lab2-kanban
 ```
+
+Cài đặt thư viện:
+
+```bash
+npm install
+```
+
+Chạy môi trường phát triển:
+
+```bash
+npm run dev
+```
+
+## 5. Kiểm tra chất lượng
+
+Kiểm tra TypeScript:
+
+```bash
+npx tsc --noEmit
+```
+
+Kiểm tra ESLint:
+
+```bash
+npx eslint .
+```
+
+Chạy kiểm thử:
+
+```bash
+npm run test
+```
+
+Build production:
+
+```bash
+npm run build
+```
+
+## 6. Cấu trúc thư mục
+
+```text
+src/
+├── assets/
+├── components/
+├── contexts/
+├── data/
+├── hooks/
+├── pages/
+├── types/
+├── App.tsx
+├── main.tsx
+├── utils.ts
+├── utils.test.ts
+└── index.css
+
+design/
+screenshots/
+public/
+```
+
+## 7. Repository
+
+GitHub: https://github.com/TitanTurtle1901/6651071049-lab2-kanban
+
+## 8. Tác giả
+
+Sinh viên thực hiện: Nguyễn Hoàng Nhật
+
+MSSV: 6651071049
