@@ -123,6 +123,7 @@ public/
 ## 7. Repository
 
 GitHub: https://github.com/TitanTurtle1901/6651071049-lab2-kanban
+Website: https://6651071049-lab2-kanban.vercel.app
 
 ## 8. Tác giả
 
